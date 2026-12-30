@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Sudoku Analysis{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/stats.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/analysis.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  <header class="page-head">
+    <h1>Analysis</h1>
+  </header>
+
+  <p class="lede">
+    Each day the app saves the puzzles it solved, along with how many of each digit were given,
+    how the givens sit in the boxes, and how often each technique was needed. This page lines
+    those counts up against your times to see what goes with a slow day. It needs at least
+    {{ minDays }} days at a level before it says anything.
+  </p>
+
+  {% for d in difficulties %}
+    {% set r = report[d] %}
+    <section class="card level" aria-labelledby="level-{{ d }}">
+      <header class="level-head">
+        <h2 id="level-{{ d }}">{{ d|title }}</h2>
+        <p class="meta">
+          {{ r.days }} day{{ '' if r.days == 1 else 's' }} analyzed{% if r.typical %}; your median time is {{ r.typical }}{% endif %}
+        </p>
+      </header>
+
+      {% if r.missingPuzzle %}
+        <p class="note">
+          {{ r.missingPuzzle }} other {{ 'day has' if r.missingPuzzle == 1 else 'days have' }} a time but no saved puzzle,
+          so {{ 'it is' if r.missingPuzzle == 1 else 'they are' }} left out.
+        </p>
+      {% endif %}
+
+      {% if not r.enough %}
+        {% set needed = minDays - r.days %}
+        <p class="empty">
+          Needs {{ needed }} more day{{ '' if needed == 1 else 's' }} with both a time and a saved puzzle.
+          Add times on the <a href="{{ url_for('stats_page') }}">Stats</a> page.
+        </p>
+      {% else %}
+
+        {% if r.clearPatterns %}
+          <h3 class="group-title">Clear patterns</h3>
+          <ul class="patterns">
+            {% for f in r.clearPatterns %}
+              <li class="pattern clear">
+                <p class="sentence">{{ f.sentence }}</p>
+                <p class="stat">
+                  {{ f.strength|capitalize }} link, ρ {{ '%+.2f'|format(f.rho) }}, p {{ f.pText }}.
+                  {% if f.split %}Compared {{ f.split.lowDays }} days below the cutoff with {{ f.split.highDays }} at or above it.{% endif %}
+                </p>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if r.possiblePatterns %}
+          <h3 class="group-title">Possible patterns</h3>
+          <p class="group-note">
+            {{ r.tested }} measures were tested, so about {{ r.expectedByChance }} would look like this by luck alone.
+            These could be chance. More days will confirm or drop them.
+          </p>
+          <ul class="patterns">
+            {% for f in r.possiblePatterns %}
+              <li class="pattern possible">
+                <p class="sentence">{{ f.sentence }}</p>
+                <p class="stat">
+                  {{ f.strength|capitalize }} link, ρ {{ '%+.2f'|format(f.rho) }}, p {{ f.pText }}.
+                  {% if f.split %}Compared {{ f.split.lowDays }} days below the cutoff with {{ f.split.highDays }} at or above it.{% endif %}
+                </p>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if not r.clearPatterns and not r.possiblePatterns %}
+          <p class="empty">No pattern yet. None of the {{ r.tested }} measures lines up with your times more than chance would.</p>
+        {% endif %}
+
+        <details>
+          <summary>All {{ r.tested }} measures tested</summary>
+          <p class="caption">ρ runs from -1 to +1. Positive means more of that measure goes with slower times. Adjusted p accounts for testing many measures at once.</p>
+          <div class="table-wrap">
+            <table class="grid-table">
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col" class="num">ρ</th>
+                  <th scope="col" class="num">p</th>
+                  <th scope="col" class="num">Adjusted p</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for f in r.findings %}
+                  <tr>
+                    <th scope="row">{{ f.label }}</th>
+                    <td class="num">{{ '%+.2f'|format(f.rho) }}</td>
+                    <td class="num">{{ f.pText }}</td>
+                    <td class="num">{{ '%.3f'|format(f.q) }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+      {% endif %}
+
+      {% if r.table %}
+        <details>
+          <summary>The {{ r.days }} day{{ '' if r.days == 1 else 's' }} behind this</summary>
+          <div class="table-wrap">
+            <table class="grid-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col" class="num">Time</th>
+                  <th scope="col" class="num">Givens</th>
+                  <th scope="col" class="num">Boxes with 1 or fewer</th>
+                  <th scope="col" class="num">Boxes with 4 or more</th>
+                  <th scope="col" class="num">Steps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in r.table %}
+                  <tr>
+                    <th scope="row">{{ row.date }}</th>
+                    <td class="num">{{ row.time }}</td>
+                    <td class="num">{{ row.givens }}</td>
+                    <td class="num">{{ row.sparse }}</td>
+                    <td class="num">{{ row.dense }}</td>
+                    <td class="num">{{ row.steps }}{% if not row.solved %} (solver got stuck){% endif %}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      {% endif %}
+    </section>
+  {% endfor %}
+</main>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Sudoku Stats{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/stats.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="page">
+  <header class="page-head">
+    <h1>Stats</h1>
+    <a class="button primary" href="{{ url_for('enter_times') }}">Add times</a>
+  </header>
+
+  <div class="layout">
+    <div class="column">
+
+      <section class="card" aria-labelledby="day-heading">
+        <h2 id="day-heading">{{ day|longdate }}</h2>
+        {% if daily %}
+          <div class="tiles">
+            {% for d in difficulties %}
+              <div class="tile">
+                <h3>{{ d|title }}</h3>
+                <p class="time">{{ daily[d].time }}</p>
+                <p class="rank">
+                  {% if daily[d].percentile is none %}
+                    Add more days to compare
+                  {% else %}
+                    Faster than {{ daily[d].percentile }}% of your other days
+                  {% endif %}
+                </p>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="chart">
+            <canvas id="distChart" data-day="{{ day.isoformat() }}" role="img"
+                    aria-label="Where this day falls among all your days"></canvas>
+          </div>
+          <p class="chart-note" id="chartNote" hidden></p>
+        {% else %}
+          <p class="empty">
+            No times for this day yet.
+            <a href="{{ url_for('enter_times') }}">Add them</a>.
+          </p>
+        {% endif %}
+      </section>
+
+      {% if overall %}
+        <section class="card" aria-labelledby="all-heading">
+          <h2 id="all-heading">All days</h2>
+          <div class="table-wrap">
+            <table class="grid-table">
+              <thead>
+                <tr>
+                  <th scope="col">Level</th>
+                  <th scope="col">Average</th>
+                  <th scope="col">Best</th>
+                  <th scope="col">Worst</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for d in difficulties %}
+                  <tr>
+                    <th scope="row">{{ d|title }}</th>
+                    <td>{{ overall[d].average }}</td>
+                    <td>
+                      {{ overall[d].best.time }}
+                      <a class="when" href="{{ url_for('stats_page', day=overall[d].best.day.isoformat()) }}">{{ overall[d].best.day|numericdate }}</a>
+                    </td>
+                    <td>
+                      {{ overall[d].worst.time }}
+                      <a class="when" href="{{ url_for('stats_page', day=overall[d].worst.day.isoformat()) }}">{{ overall[d].worst.day|numericdate }}</a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      {% else %}
+        <section class="card">
+          <p class="empty">Nothing here until you add a day's times.</p>
+        </section>
+      {% endif %}
+
+      {% if bestDay and worstDay %}
+        <div class="extremes">
+          <section class="card best" aria-labelledby="best-heading">
+            <h2 id="best-heading">Best day</h2>
+            <p class="date"><a href="{{ url_for('stats_page', day=bestDay.day.isoformat()) }}">{{ bestDay.day|longdate }}</a></p>
+            <dl class="times">
+              {% for d in difficulties %}
+                <div><dt>{{ d|title }}</dt><dd>{{ bestDay.times[d] }}</dd></div>
+              {% endfor %}
+            </dl>
+          </section>
+          <section class="card worst" aria-labelledby="worst-heading">
+            <h2 id="worst-heading">Worst day</h2>
+            <p class="date"><a href="{{ url_for('stats_page', day=worstDay.day.isoformat()) }}">{{ worstDay.day|longdate }}</a></p>
+            <dl class="times">
+              {% for d in difficulties %}
+                <div><dt>{{ d|title }}</dt><dd>{{ worstDay.times[d] }}</dd></div>
+              {% endfor %}
+            </dl>
+          </section>
+        </div>
+        <p class="caption">Best and worst are judged across all three levels together, against your own averages.</p>
+      {% endif %}
+
+    </div>
+
+    <aside class="card" aria-labelledby="week-heading">
+      <h2 id="week-heading">Last 7 days</h2>
+      {% if week %}
+        <ul class="recent">
+          {% for row in week %}
+            <li><a href="{{ url_for('stats_page', day=row.day.isoformat()) }}"{% if row.day == day %} aria-current="page"{% endif %}>{{ row.day|shortdate }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No times in the last 7 days.</p>
+      {% endif %}
+    </aside>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+  {% if daily %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/stats.js') }}"></script>
+  {% endif %}
+{% endblock %}

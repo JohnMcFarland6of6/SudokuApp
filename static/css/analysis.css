@@ -1,0 +1,24 @@
+/* Analysis page. Loaded after stats.css, which supplies .card, .grid-table and the rest. */
+
+.lede { max-width: 62ch; margin: 0 0 24px; font-family: var(--serif); font-size: 17px; line-height: 1.55; }
+
+.level { margin: 0 0 24px; }
+.level-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin: 0 0 14px; }
+.level-head h2 { margin: 0; }
+.meta { margin: 0; font-size: 14px; color: #444; }
+.level > .note { margin: 0 0 14px; padding: 10px 14px; background: var(--given-gray); font-size: 14px; line-height: 1.45; }
+
+/* a pattern reads like a highlighted unit on the board */
+.group-title { margin: 18px 0 8px; font-size: 15px; }
+.group-title:first-of-type { margin-top: 0; }
+.group-note { margin: -4px 0 10px; max-width: 62ch; font-size: 14px; line-height: 1.45; color: #444; }
+
+.patterns { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pattern { padding: 10px 14px; border-left: 6px solid var(--ink); background: var(--unit-yellow); }
+.pattern.possible { background: #fff; border: 1px solid var(--border-gray); border-left: 6px solid var(--border-gray); }
+.pattern .sentence { margin: 0 0 4px; max-width: 62ch; font-family: var(--serif); font-size: 17px; line-height: 1.4; }
+.pattern .stat { margin: 0; font-size: 13px; color: #333; font-variant-numeric: tabular-nums; }
+
+.level details { margin-top: 16px; }
+.level summary { cursor: pointer; padding: 4px 0; font-size: 15px; }
+.level details .table-wrap { margin-top: 10px; }

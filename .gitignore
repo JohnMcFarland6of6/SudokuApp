@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Editors
+.idea/
+.vscode/
+
+# Your own data
+instance/
+data/
+*.db
+*.sqlite3
+
+# Secrets and config
+.env
+*.env
+
+# Testing / tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS junk
+.DS_Store
+Thumbs.db

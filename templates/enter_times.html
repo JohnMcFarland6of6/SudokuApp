@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Add times{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/stats.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="page narrow">
+  <header class="page-head">
+    <h1>Add times</h1>
+    <a class="button" href="{{ url_for('stats_page') }}">Back to stats</a>
+  </header>
+
+  <form method="post" class="card form">
+    <div class="field">
+      <label for="day">Date</label>
+      <input type="date" id="day" name="day" value="{{ form.get('day', today) }}" max="{{ today }}" required>
+    </div>
+
+    {% for d in difficulties %}
+      <div class="field">
+        <label for="{{ d }}">{{ d|title }}</label>
+        <input type="text" id="{{ d }}" name="{{ d }}" value="{{ form.get(d, '') }}"
+               placeholder="m:ss" autocomplete="off" required
+               pattern="\s*\d+:[0-5]\d\s*" title="Minutes and seconds, like 4:32">
+      </div>
+    {% endfor %}
+
+    <p class="hint">Enter each time as minutes:seconds, like 4:32. Saving a date that already has times replaces them.</p>
+    <button type="submit" class="button primary">Save times</button>
+  </form>
+</main>
+{% endblock %}

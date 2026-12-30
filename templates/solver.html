@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Sudoku Solver{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/solver.css') }}">
+{% endblock %}
+
+{% block content %}
+<main>
+  <button id="toMenu" hidden>&larr; Menu</button>
+
+  <section id="menu">
+    <h1>Which Sudoku do you want solved?</h1>
+    <div id="menuBody" role="status">Loading today&rsquo;s puzzles&hellip;</div>
+  </section>
+
+  <section id="solver" hidden>
+    <div id="board" role="grid" aria-label="Sudoku board"></div>
+
+    <aside class="panel">
+      <div class="controls">
+        <button id="back" aria-label="Previous step">&larr; Back</button>
+        <button id="play" aria-pressed="false">Play</button>
+        <button id="next" class="primary" aria-label="Next step">Next &rarr;</button>
+      </div>
+      <p class="counter" id="counter"></p>
+      <div class="explain" aria-live="polite">
+        <p class="method" id="method"></p>
+        <p id="text"></p>
+      </div>
+      <ul class="legend">
+        <li><span class="swatch" style="background:var(--orange)"></span> cells the step is about</li>
+        <li><span class="swatch" style="background:var(--unit-yellow)"></span> row, column or box involved</li>
+        <li><span class="gone">7</span> candidate that gets removed</li>
+      </ul>
+    </aside>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/solver.js') }}"></script>
+{% endblock %}

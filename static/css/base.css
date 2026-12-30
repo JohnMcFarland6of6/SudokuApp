@@ -1,0 +1,66 @@
+/* Shared by every page: palette, fonts, top bar, buttons, messages. */
+:root {
+  --orange: #f99c30;
+  --border-gray: #979797;
+  --given-gray: #dfdfdf;
+  --unit-yellow: #fff59d;
+  --ink: #111;
+  --removed: #c62828;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Franklin Gothic Medium", "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--orange); color: var(--ink);
+  font-family: var(--sans);
+}
+main { padding: 28px 16px 48px; }
+a { color: var(--ink); text-underline-offset: 2px; }
+[hidden] { display: none !important; }
+
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .4; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--ink); outline-offset: 2px;
+}
+
+/* ---- top bar ---- */
+.topbar {
+  display: flex; align-items: stretch; gap: 28px;
+  min-height: 48px; padding: 0 16px; background: #fff;
+  border-bottom: 1px solid var(--border-gray);
+}
+.brand {
+  display: flex; align-items: center;
+  font-family: var(--serif); font-weight: 700; font-size: 18px;
+  text-decoration: none;
+}
+.topbar nav { display: flex; gap: 4px; }
+.topbar nav a {
+  display: flex; align-items: center; padding: 0 14px;
+  text-decoration: none; border-bottom: 3px solid transparent;
+}
+.topbar nav a:hover { background: var(--given-gray); }
+.topbar nav a[aria-current="page"] { font-weight: 700; border-bottom-color: var(--ink); }
+
+/* ---- buttons that are really links ---- */
+.button {
+  display: inline-block; padding: 9px 18px; font-size: 16px; line-height: 1.2;
+  text-decoration: none; text-align: center;
+  background: var(--given-gray); color: var(--ink); border: 1px solid var(--border-gray);
+}
+.button:hover { background: #cfcfcf; }
+.button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.button.primary:hover { background: #333; }
+
+/* ---- messages after saving ---- */
+.flashes { max-width: 1040px; margin: 16px auto 0; padding: 0 16px; }
+.flash {
+  margin: 0 0 8px; padding: 10px 14px;
+  background: #fff; border: 1px solid var(--border-gray); border-left: 6px solid var(--ink);
+}
+.flash.success { background: var(--unit-yellow); }
+.flash.error { border-left-color: var(--removed); }
+.flash.info { background: var(--given-gray); }

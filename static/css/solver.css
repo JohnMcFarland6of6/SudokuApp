@@ -1,0 +1,76 @@
+/* Solver page only. Shared colours, fonts and the top bar live in base.css. */
+:root {
+  --cell: clamp(34px, 9.4vw, 58px);
+}
+
+#toMenu { margin: 0 0 12px; background: var(--given-gray); border: 1px solid var(--border-gray); padding: 4px 12px; }
+
+/* ---- menu ---- */
+#menu { text-align: center; padding-top: 24px; }
+#menu h1 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 0 0 28px; }
+.choices { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.choices button {
+  width: 220px; padding: 12px 0; font-size: 17px;
+  background: var(--ink); color: #fff; border: 0;
+}
+.choices button small { display: block; font-size: 12px; opacity: .75; margin-top: 2px; }
+.notice { margin: 24px auto 0; max-width: 420px; font-size: 14px; }
+.error button { margin-top: 12px; padding: 8px 20px; background: var(--ink); color: #fff; border: 0; }
+
+/* ---- solver ---- */
+#solver { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; align-items: flex-start; }
+
+#board {
+  display: grid; grid-template-columns: repeat(9, var(--cell));
+  border: 3px solid var(--ink); background: #fff;
+}
+.cell {
+  width: var(--cell); height: var(--cell);
+  border-right: 1px solid var(--border-gray); border-bottom: 1px solid var(--border-gray);
+  display: flex; align-items: center; justify-content: center;
+  background: #fff;
+}
+.cell.boxR { border-right: 2px solid var(--ink); }
+.cell.boxB { border-bottom: 2px solid var(--ink); }
+.cell.lastCol { border-right: 0; }
+.cell.lastRow { border-bottom: 0; }
+.cell.given { background: var(--given-gray); }
+.cell.unit  { background: var(--unit-yellow); }
+.cell.focus { background: var(--orange); }
+
+.digit { font-size: calc(var(--cell) * .58); font-weight: 700; line-height: 1; }
+
+.cands {
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  width: 100%; height: 100%; padding: 2px;
+  font-family: "Courier New", Courier, monospace; font-size: calc(var(--cell) * .25);
+  color: #444; text-align: center; line-height: 1;
+}
+.cands span { display: flex; align-items: center; justify-content: center; }
+.cands .key { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.cands .out { color: var(--removed); font-weight: 700; text-decoration: line-through; }
+
+.panel { width: min(360px, 92vw); }
+.controls { display: flex; gap: 8px; margin-bottom: 8px; }
+.controls button {
+  flex: 1; padding: 10px 0; font-size: 16px;
+  background: var(--given-gray); border: 1px solid var(--border-gray);
+}
+.controls button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.counter { font-size: 14px; margin: 0 0 8px; }
+
+.explain {
+  background: var(--given-gray); border: 1px solid var(--border-gray);
+  padding: 14px 16px; min-height: 150px; line-height: 1.45;
+}
+.explain .method { font-family: var(--serif); font-weight: 700; font-size: 17px; margin: 0 0 6px; }
+.explain p { margin: 0; font-size: 16px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.swatch { width: 14px; height: 14px; border: 1px solid var(--ink); }
+.legend .gone { color: var(--removed); font-weight: 700; text-decoration: line-through; font-family: "Courier New", monospace; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cell { transition: background-color .12s; }
+}

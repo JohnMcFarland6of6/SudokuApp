@@ -1,0 +1,6 @@
+flask
+flask-sqlalchemy>=3.1
+numpy
+scipy
+requests
+beautifulsoup4
