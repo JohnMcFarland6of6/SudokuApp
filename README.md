@@ -184,9 +184,3 @@ PORT = 8765
 ```
 
 and open `http://127.0.0.1:8765`.
-
-## Notes
-
-- The server is Flask's built-in development server, which is fine for running locally but isn't meant for public hosting.
-- If you leave the app running overnight, open the Solver page once the next day so that day's puzzles are fetched and saved.
-- Puzzles are fetched from the New York Times Sudoku page for personal and educational use. Please respect their terms of service.
